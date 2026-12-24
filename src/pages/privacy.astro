@@ -5,6 +5,7 @@ const currentYear = new Date().getFullYear();
 
 const contactEmail = "hoshino.ryu@nexess.jp";
 const establishedAt = "2026年9月26日";
+const revisedAt = "2026年12月24日";
 
 // 取得する情報と利用目的（Chrome 拡張機能 Merkit と、このサイトで扱うもの）
 const collectedData = [
@@ -19,6 +20,12 @@ const collectedData = [
     detail:
       "契約状況（無料トライアル・有料プラン・解約など）、決済サービス上の顧客ID・契約ID。お支払いの手続きのため、メールアドレスを決済サービス（Stripe）に提供します。クレジットカード情報は Stripe が直接取得し、当方は保持しません",
     purpose: "料金の請求、契約状態に応じた機能の提供",
+  },
+  {
+    name: "拡張機能の利用記録",
+    detail:
+      "ログイン中のアカウントと結び付けて、一括操作（価格変更・コメント投稿・コメント削除・商品削除）を開始・終了した日時、操作の種類、対象の件数、成功と失敗の件数。商品名・商品URL・価格・コメント本文は含みません",
+    purpose: "機能の改善と、うまく使えていない箇所の把握",
   },
   {
     name: "エラー診断情報（拡張機能）",
@@ -47,7 +54,7 @@ const collectedData = [
 
 // 外部サービスへの提供（業務委託）
 const processors = [
-  { name: "Supabase", role: "アカウント情報と契約情報の保存、認証、認証メールの送信" },
+  { name: "Supabase", role: "アカウント情報・契約情報・拡張機能の利用記録の保存、認証、認証メールの送信" },
   { name: "Stripe", role: "クレジットカード決済、請求の管理" },
   { name: "Sentry", role: "エラー診断情報（拡張機能・決済処理）の収集" },
   {
@@ -136,7 +143,7 @@ const processors = [
           <section>
             <h2 class="text-lg font-semibold text-ink-900 mb-4">5. 保存期間</h2>
             <p>
-              アカウント情報と契約情報は、アカウントが存在する間保存します。ただし、請求・支払いの記録など法令で保存が必要な取引記録は、アカウントの削除後も決済サービス上で必要な期間保存します。エラー診断情報は、委託先（Sentry）の保存期間に従って削除されます（現在は収集から30日）。
+              アカウント情報・契約情報・拡張機能の利用記録は、アカウントが存在する間保存します。ただし、請求・支払いの記録など法令で保存が必要な取引記録は、アカウントの削除後も決済サービス上で必要な期間保存します。エラー診断情報は、委託先（Sentry）の保存期間に従って削除されます（現在は収集から30日）。
             </p>
           </section>
 
@@ -163,6 +170,7 @@ const processors = [
           </section>
 
           <p class="text-ink-500">制定日: {establishedAt}</p>
+          <p class="text-ink-500">改定日: {revisedAt}</p>
         </div>
 
         <div class="mt-12 pt-8 border-t border-cream-200">
